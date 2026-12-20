@@ -1,4 +1,4 @@
-﻿[Console]::OutputEncoding = [Text.Encoding]::UTF8
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
 $pkg = "c.a"; $act = "c.a/.A"
 function Sh($c) { (adb shell $c) -join "`n" }
 function Xml { Sh "uiautomator dump /sdcard/ui.xml" | Out-Null; Sh "cat /sdcard/ui.xml" }
