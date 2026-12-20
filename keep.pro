@@ -1,0 +1,3 @@
+-keep public class c.a.A { public <init>(); }
+-allowaccessmodification
+-repackageclasses ''
