@@ -1,7 +1,7 @@
-﻿$ErrorActionPreference = "Stop"
-$SDK = "$env:LOCALAPPDATA\Android\Sdk"
-$BT  = "$SDK\build-tools\34.0.0"
-$JAR = "$SDK\platforms\android-34\android.jar"
+$ErrorActionPreference = "Stop"
+$SDK = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { "$env:LOCALAPPDATA\Android\Sdk" }
+$BT  = (Get-ChildItem "$SDK\build-tools" -Directory | Sort-Object Name -Descending | Select-Object -First 1).FullName
+$JAR = (Get-ChildItem "$SDK\platforms" -Directory | Sort-Object Name -Descending | Select-Object -First 1).FullName + "\android.jar"
 
 Remove-Item calc.unsigned.apk,calc.raw.apk,calc.aligned.apk,calc.apk,classes.dex -ErrorAction SilentlyContinue
 Remove-Item obj,dex,stage -Recurse -Force -ErrorAction SilentlyContinue
@@ -40,7 +40,7 @@ if (!(Test-Path key.jks)) {
         -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=calc"
 }
 & "$BT\apksigner.bat" sign --ks key.jks --ks-pass pass:123456 `
-    --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled false `
+    --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled false --v4-signing-enabled false `
     --out calc.apk calc.aligned.apk
 if ($LASTEXITCODE) { "apksigner: ошибка"; exit 1 }
 "APK: {0} байт" -f (Get-Item calc.apk).Length
