@@ -1,4 +1,3 @@
-@'
 # tiny-calc
 
 Научный калькулятор для Android, собранный без единой внешней зависимости. Вся логика умещается в один Java-файл, интерфейс состоит из четырёх кастомных View и рисуется на Canvas. Gradle, AndroidX, Material, XML-разметка и `R.java` в проекте отсутствуют. Размер APK — 61 790 байт, запрошенных разрешений — ноль, фоновых компонентов — ноль. Имя приложения в лаунчере — `Calculator`, пакет — `c.a`; короткое имя пакета выбрано намеренно, оно попадает в строковый пул dex.
@@ -56,5 +55,24 @@ adb install -r --no-incremental calc.apk
 
 ## Лицензия
 
-MIT.
-'@ | Set-Content README.md -Encoding UTF8
+MIT License
+
+Copyright (c) 2026 chik175
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
