@@ -1,7 +1,10 @@
+@'
+# ключ подписи
 *.jks
 *.keystore
 *.idsig
 
+# артефакты сборки
 obj/
 dex/
 stage/
@@ -13,5 +16,7 @@ classes.dex
 *.sha256
 mapping.txt
 
+# мусор
 *.bak
 Thumbs.db
+'@ | Set-Content .gitignore -Encoding ASCII
