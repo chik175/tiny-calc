@@ -1,0 +1,17 @@
+*.jks
+*.keystore
+*.idsig
+
+obj/
+dex/
+stage/
+classes.dex
+*.unsigned.apk
+*.raw.apk
+*.aligned.apk
+*.apk
+*.sha256
+mapping.txt
+
+*.bak
+Thumbs.db
