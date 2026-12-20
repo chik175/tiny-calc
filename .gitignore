@@ -1,4 +1,3 @@
-@'
 # ключ подписи
 *.jks
 *.keystore
@@ -19,4 +18,3 @@ mapping.txt
 # мусор
 *.bak
 Thumbs.db
-'@ | Set-Content .gitignore -Encoding ASCII
